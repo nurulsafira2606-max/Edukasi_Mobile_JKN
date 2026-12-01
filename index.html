@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Edukasi Mobile JKN – FIKES Universitas Sulawesi Barat</title>
+<meta name="description" content="Media edukasi digital berbasis infografis interaktif tentang aplikasi Mobile JKN untuk mahasiswa." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .edu-bg { background-color: #0A3D78; background-image: radial-gradient(circle at 15% 20%, rgba(0,163,224,.35), transparent 40%), radial-gradient(circle at 85% 80%, rgba(46,157,63,.3), transparent 40%); }
+  .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+  ::selection { background: #00A3E0; color: #fff; }
+  i[data-lucide], svg.lucide { display: inline-block; flex-shrink: 0; }
+
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .float-slow { animation: floatY 5s ease-in-out infinite; }
+  .float-fast { animation: floatY 3.2s ease-in-out infinite .6s; }
+  @keyframes tapPulse { 0% { box-shadow: 0 0 0 0 rgba(0,163,224,.6); } 100% { box-shadow: 0 0 0 8px rgba(0,163,224,0); } }
+  .tap-pulse { animation: tapPulse 1.4s ease-out infinite; }
+  .tap-ring { outline: 2px solid #F59E0B; outline-offset: 1px; animation: ringPulse 1.4s ease-out infinite; }
+  @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(245,158,11,.7); } 100% { box-shadow: 0 0 0 7px rgba(245,158,11,0); } }
+
+  @keyframes inRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+  @keyframes inLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes popIn { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes drawerIn { from { transform: translateX(-100%); } to { transform: none; } }
+  .anim-right { animation: inRight .3s ease both; }
+  .anim-left { animation: inLeft .3s ease both; }
+  .fade-up { animation: fadeUp .45s ease both; }
+  .pop-in { animation: popIn .4s ease both; }
+  .fade-in { animation: fadeIn .25s ease both; }
+  .sheet-up { animation: sheetUp .35s cubic-bezier(.2,.9,.3,1) both; }
+  .drawer-in { animation: drawerIn .3s cubic-bezier(.2,.9,.3,1) both; }
+  .press { transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease; }
+  .press:active { transform: scale(.95); }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .2s ease; }
+
+  @media (min-width: 640px) {
+    .phone-frame { height: min(92vh, 880px) !important; width: auto !important; aspect-ratio: 9 / 16; border: 10px solid #0f172a; border-radius: 44px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); }
+    .status-bar { display: flex !important; }
+  }
+</style>
+</head>
+<body class="edu-bg">
+<div class="flex min-h-[100dvh] items-center justify-center sm:p-6">
+  <div id="phone-root" class="phone-frame relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#F8FAFC]">
+    <div class="status-bar hidden h-7 shrink-0 items-center justify-between bg-white px-6 text-[11px] font-bold text-slate-800">
+      <span class="font-mono">09:41</span><span class="h-5 w-24 rounded-full bg-slate-900"></span><span class="font-mono">5G ▮▮▮</span>
+    </div>
+    <header class="z-20 shrink-0 border-b border-slate-100 bg-white/95 px-4 pb-2.5 pt-3 backdrop-blur">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="grid h-7 w-7 place-items-center rounded-lg bg-[#2E9D3F] text-[10px] font-extrabold text-white">JKN</span>
+          <div class="leading-tight">
+            <p class="m-0 text-[12px] font-extrabold text-[#0A3D78]">Edukasi Mobile JKN</p>
+            <p class="m-0 text-[9px] text-slate-400">FIKES Universitas Sulawesi Barat</p>
+          </div>
+        </div>
+        <span id="page-indicator" class="rounded-full bg-[#12539B]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#12539B]">1 / 13</span>
+      </div>
+      <div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+        <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#12539B] to-[#2E9D3F] transition-[width] duration-500" style="width:0%"></div>
+      </div>
+      <p id="page-title" class="mt-1 truncate text-[10px] font-semibold text-slate-400"></p>
+    </header>
+
+    <main id="scroll" class="relative flex-1 overflow-y-auto overflow-x-hidden">
+      <div id="content" class="min-h-full px-5 pb-6 pt-4"></div>
+    </main>
+
+    <nav class="z-30 flex shrink-0 items-center gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur">
+      <button onclick="go(0)" aria-label="Home" class="press grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-[#12539B] hover:bg-[#12539B]/10"><i data-lucide="house" style="width:18px;height:18px"></i></button>
+      <button onclick="openToc()" aria-label="Menu" class="press grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-[#12539B] hover:bg-[#12539B]/10"><i data-lucide="list-ordered" style="width:18px;height:18px"></i></button>
+      <button id="btn-back" onclick="go(state.index - 1)" class="press flex flex-1 items-center justify-center gap-1 rounded-full border border-slate-200 bg-white py-2.5 text-xs font-extrabold text-slate-600 disabled:opacity-40"><i data-lucide="chevron-left" style="width:16px;height:16px"></i> BACK</button>
+      <button id="btn-next" onclick="go(state.index + 1)" class="press flex flex-1 items-center justify-center gap-1 rounded-full bg-[#12539B] py-2.5 text-xs font-extrabold text-white shadow-md shadow-[#12539B]/30 disabled:opacity-40">NEXT <i data-lucide="chevron-right" style="width:16px;height:16px"></i></button>
+    </nav>
+
+    <div id="overlay"></div>
+  </div>
+</div>
+
+<script>
+/* ===== KONFIGURASI: tempel link Google Form di sini ===== */
+const CONFIG = {
+  PRETEST_URL: "",   // contoh: "https://docs.google.com/forms/d/e/XXXX/viewform"
+  POSTTEST_URL: "",
+};
+
+/* ===== GAMBAR ===== */
+const IMG = "https://static.prod-images.emergentagent.com/jobs/b6dc5e71-4285-4fce-9c7c-98d968003669/images/";
+const IMAGES = {
+  hero: IMG + "530cc7753191840513accb217344ffb9d54a415f1d6d45e12a4e3f4e2aa14619.jpeg",
+  phone: IMG + "4181c8b2eaf562185963dbf967f662b38eaa440a5cf51af09d47068374c1a0dd.jpeg",
+  service: IMG + "a7e0cc86400a50a816cbdc5aeef4ef415b9e59a2a812ecebe588ad4ec3c1982b.jpeg",
+  daily: IMG + "0b43f454eae764f390286e915f916cc36ddf13db238abeda1bb98190e50c1ed3.jpeg",
+  security: IMG + "1ecc0e89427bc399f5d2925ff9357af79db1ee4356732459c6fdfe016d601668.jpeg",
+  download: IMG + "86806f2e6a5190fdb66f0df7aa523ea281e96183d3423d920deaffee05e35afc.jpeg",
+  register: IMG + "fe0fee66031c2e002960a4e93ff77149aa0c2eb81746f5d3098d43e2279add88.jpeg",
+};
+
+/* ===== DATA MATERI ===== */
+const SLIDE_TITLES = ["Halaman Pembuka", "Pretest", "Mengenal Mobile JKN", "Mengapa Mobile JKN Penting?", "Cara Mengunduh Aplikasi", "Registrasi & Login", "Fitur-Fitur Mobile JKN", "Penjelasan Detail Fitur", "Manfaat bagi Mahasiswa", "Tips Menggunakan Mobile JKN", "Kesimpulan & Ajakan", "Posttest", "Selesai"];
+
+const SLIDE1 = [
+  { icon: "smartphone", title: "Apa itu Mobile JKN?", short: "Pengertian aplikasi", detail: ["Mobile JKN adalah aplikasi resmi BPJS Kesehatan untuk smartphone (Android & iOS).", "Melalui aplikasi ini, peserta Program Jaminan Kesehatan Nasional (JKN) dapat mengakses berbagai layanan administrasi dan informasi JKN secara digital."] },
+  { icon: "target", title: "Tujuan Dibuat", short: "Kenapa aplikasi ini ada", detail: ["Mendekatkan layanan JKN kepada peserta tanpa batasan tempat dan waktu.", "Mendukung transformasi layanan BPJS Kesehatan dari layanan tatap muka (konvensional) ke layanan digital yang lebih cepat dan mudah."] },
+  { icon: "building-2", title: "Siapa Pengembangnya?", short: "Pihak resmi", detail: ["Aplikasi dikembangkan dan dikelola langsung oleh BPJS Kesehatan, badan hukum publik penyelenggara program JKN.", "Mobile JKN diluncurkan pada tahun 2017 dan terus diperbarui dengan fitur-fitur baru."] },
+  { icon: "heart-handshake", title: "Manfaat bagi Peserta", short: "Apa yang didapat", detail: ["Cek status kepesertaan, kartu peserta digital, dan data keluarga.", "Ambil antrean pelayanan, konsultasi dokter, cek iuran, cari lokasi faskes, hingga menyampaikan pengaduan — cukup dari HP."] },
+];
+
+const SLIDE2 = [
+  { icon: "file-check", title: "Administrasi Lebih Mudah", short: "Urusan JKN dari genggaman", detail: ["Berbagai urusan administrasi seperti cek kepesertaan, perubahan data, dan cek tagihan iuran bisa dilakukan sendiri melalui aplikasi.", "Tidak perlu mengisi formulir kertas untuk layanan yang sudah tersedia di aplikasi."] },
+  { icon: "building", title: "Tidak Perlu ke Kantor", short: "Hemat waktu & tenaga", detail: ["Untuk urusan tertentu, peserta tidak perlu lagi datang langsung ke kantor cabang BPJS Kesehatan.", "Waktu, biaya transportasi, dan tenaga dapat dihemat — sangat membantu mahasiswa yang padat jadwal kuliah dan praktik."] },
+  { icon: "info", title: "Informasi Cepat & Akurat", short: "Langsung dari sumber resmi", detail: ["Peserta mendapatkan informasi program JKN, status kepesertaan, dan riwayat pelayanan langsung dari sumber resmi BPJS Kesehatan.", "Mengurangi risiko termakan informasi yang keliru atau hoaks."] },
+  { icon: "clock", title: "Bisa Diakses Kapan Saja", short: "Selama ada internet", detail: ["Aplikasi dapat dibuka kapan saja dan di mana saja selama smartphone terhubung ke internet.", "Cocok untuk mahasiswa rantau yang jauh dari kampung halaman."] },
+];
+
+const STEPS = [
+  { icon: "store", title: "Buka Play Store / App Store", short: "Langkah 1", detail: ["Pengguna Android membuka Google Play Store.", "Pengguna iPhone membuka App Store.", "Pastikan HP terhubung ke internet."] },
+  { icon: "search", title: "Cari “Mobile JKN”", short: "Langkah 2", detail: ["Ketuk kolom pencarian di bagian atas.", "Ketik kata kunci “Mobile JKN” lalu tekan cari."] },
+  { icon: "badge-check", title: "Pastikan Aplikasi Resmi", short: "Langkah 3", detail: ["Pilih aplikasi dengan nama Mobile JKN dari pengembang BPJS Kesehatan.", "Perhatikan logo resmi, jumlah unduhan yang besar, dan ulasan pengguna.", "Hindari aplikasi tiruan atau file APK dari situs tidak resmi."] },
+  { icon: "download", title: "Unduh & Pasang", short: "Langkah 4", detail: ["Ketuk tombol “Instal” (Android) atau “Dapatkan” (iPhone).", "Tunggu hingga proses unduh dan pemasangan selesai.", "Pastikan ruang penyimpanan HP mencukupi."] },
+  { icon: "circle-play", title: "Buka Aplikasi", short: "Langkah 5", detail: ["Setelah terpasang, ketuk tombol “Buka” atau ikon Mobile JKN di layar HP.", "Izinkan akses yang diminta aplikasi (misalnya lokasi) agar fitur dapat berfungsi optimal.", "Aplikasi siap digunakan untuk registrasi atau login."] },
+];
+
+const REG = [
+  { icon: "user-plus", title: "Membuat Akun", detail: ["Pada halaman awal aplikasi, pilih menu daftar/registrasi untuk pengguna baru.", "Ikuti petunjuk di layar hingga semua tahapan selesai.", "Pendaftaran akun hanya dapat dilakukan oleh peserta yang sudah terdaftar sebagai peserta JKN."] },
+  { icon: "clipboard-list", title: "Persyaratan", detail: ["NIK (sesuai KTP/KK) yang sudah terdaftar sebagai peserta JKN.", "Nomor HP aktif.", "Alamat email aktif.", "Smartphone dengan koneksi internet."] },
+  { icon: "pencil-line", title: "Pengisian Data", detail: ["Masukkan NIK atau nomor kartu peserta JKN.", "Lengkapi data yang diminta, seperti nomor HP dan email.", "Buat kata sandi (password) yang kuat dan mudah Anda ingat.", "Periksa kembali semua data sebelum dikirim."] },
+  { icon: "shield-check", title: "Proses Verifikasi", detail: ["Sistem akan mengirimkan kode verifikasi (OTP) ke nomor HP atau email yang didaftarkan.", "Masukkan kode tersebut di aplikasi sebelum batas waktu berakhir.", "Jangan pernah membagikan kode OTP kepada siapa pun."] },
+  { icon: "log-in", title: "Cara Login", detail: ["Buka aplikasi lalu pilih masuk/login.", "Masukkan NIK/nomor kartu atau email terdaftar beserta kata sandi.", "Isi kode captcha yang tampil, lalu ketuk Masuk.", "Lupa kata sandi? Gunakan menu lupa password untuk mengatur ulang."] },
+];
+
+const FEATURES = [
+  { icon: "id-card", color: "#12539B", title: "Info Peserta", fungsi: "Melihat informasi kepesertaan JKN: status (aktif/tidak aktif), segmen kepesertaan, kelas rawat, dan faskes tingkat pertama.", manfaat: "Memastikan status kepesertaan aktif sebelum berobat sehingga terhindar dari kendala saat di faskes.", cara: ["Login ke aplikasi Mobile JKN.", "Pilih menu Info Peserta.", "Lihat data diri dan anggota keluarga yang terdaftar."] },
+  { icon: "credit-card", color: "#2E9D3F", title: "Kartu Peserta Digital", fungsi: "Menampilkan kartu peserta JKN dalam bentuk digital (KIS digital) di dalam aplikasi.", manfaat: "Dapat ditunjukkan di fasilitas kesehatan sebagai identitas peserta tanpa harus membawa kartu fisik.", cara: ["Login ke aplikasi.", "Buka menu kartu peserta pada halaman utama.", "Pilih nama peserta (diri sendiri/anggota keluarga).", "Tunjukkan kartu digital kepada petugas faskes."] },
+  { icon: "user-cog", color: "#00A3E0", title: "Perubahan Data Peserta", fungsi: "Mengubah data tertentu seperti nomor HP, email, alamat, dan pindah faskes tingkat pertama (FKTP).", manfaat: "Mahasiswa rantau dapat memindahkan FKTP ke dekat kampus tanpa datang ke kantor BPJS (sesuai ketentuan yang berlaku).", cara: ["Pilih menu Perubahan Data Peserta.", "Pilih jenis data yang ingin diubah.", "Isi data baru dengan benar.", "Simpan dan ikuti proses verifikasi."] },
+  { icon: "bed-double", color: "#F59E0B", title: "Ketersediaan Tempat Tidur", fungsi: "Menampilkan informasi ketersediaan tempat tidur rawat inap di rumah sakit mitra BPJS Kesehatan.", manfaat: "Membantu keluarga mengetahui gambaran ketersediaan kamar sebelum menuju rumah sakit.", cara: ["Pilih menu Info Ketersediaan Tempat Tidur.", "Tentukan wilayah/rumah sakit.", "Lihat jumlah tempat tidur tersedia per kelas."] },
+  { icon: "ticket", color: "#12539B", title: "Antrean Online", fungsi: "Pendaftaran pelayanan untuk mengambil nomor antrean di FKTP maupun poli rumah sakit secara online.", manfaat: "Mengurangi waktu tunggu di faskes karena peserta mengetahui nomor dan perkiraan waktu dilayani.", cara: ["Pilih menu Pendaftaran Pelayanan (Antrean).", "Pilih faskes, poli, dan dokter.", "Pilih tanggal kunjungan dan isi keluhan.", "Simpan nomor antrean lalu datang sesuai estimasi waktu."] },
+  { icon: "stethoscope", color: "#2E9D3F", title: "Konsultasi Dokter", fungsi: "Berkonsultasi secara online dengan dokter di FKTP tempat peserta terdaftar.", manfaat: "Mendapat saran awal kesehatan tanpa harus langsung datang ke faskes untuk keluhan ringan.", cara: ["Pilih menu Konsultasi Dokter.", "Pilih dokter/jadwal yang tersedia di FKTP Anda.", "Tuliskan keluhan dengan jelas.", "Ikuti saran dokter."] },
+  { icon: "clipboard-check", color: "#00A3E0", title: "Skrining Riwayat Kesehatan", fungsi: "Kuesioner singkat untuk mendeteksi risiko penyakit seperti diabetes melitus, hipertensi, penyakit ginjal kronik, dan jantung koroner.", manfaat: "Mengetahui risiko kesehatan sejak dini sehingga dapat melakukan pencegahan dan pemeriksaan lanjutan.", cara: ["Pilih menu Skrining Riwayat Kesehatan.", "Jawab seluruh pertanyaan sesuai kondisi sebenarnya.", "Lihat hasil tingkat risiko dan rekomendasinya.", "Lakukan skrining secara berkala."] },
+  { icon: "wallet", color: "#F59E0B", title: "Info Iuran & Pembayaran", fungsi: "Melihat tagihan iuran, tunggakan, riwayat pembayaran, serta informasi kanal pembayaran resmi.", manfaat: "Peserta mandiri dapat memantau iuran agar status kepesertaan tetap aktif.", cara: ["Pilih menu informasi iuran/riwayat pembayaran.", "Lihat jumlah tagihan dan riwayat pembayaran.", "Bayar melalui kanal resmi yang tercantum."] },
+  { icon: "history", color: "#12539B", title: "Riwayat Pelayanan", fungsi: "Menampilkan riwayat kunjungan dan pelayanan kesehatan yang dijamin program JKN.", manfaat: "Membantu peserta memantau layanan kesehatan yang pernah diterima.", cara: ["Pilih menu Info Riwayat Pelayanan.", "Pilih nama peserta.", "Lihat daftar faskes dan tanggal pelayanan."] },
+  { icon: "map-pin", color: "#2E9D3F", title: "Lokasi Faskes", fungsi: "Mencari lokasi fasilitas kesehatan yang bekerja sama dengan BPJS Kesehatan (puskesmas, klinik, rumah sakit, apotek, dll).", manfaat: "Memudahkan mahasiswa menemukan faskes terdekat dari kos atau kampus.", cara: ["Aktifkan lokasi (GPS) pada HP.", "Pilih menu Info Lokasi Faskes.", "Pilih jenis faskes.", "Lihat jarak dan petunjuk arah."] },
+  { icon: "message-square-warning", color: "#00A3E0", title: "Pengaduan Layanan", fungsi: "Menyampaikan keluhan atau pengaduan terkait pelayanan program JKN.", manfaat: "Keluhan tercatat resmi dan dapat dipantau tindak lanjutnya.", cara: ["Pilih menu Pengaduan Layanan JKN.", "Pilih kategori pengaduan.", "Tuliskan kronologi dengan jelas.", "Kirim dan pantau statusnya."] },
+  { icon: "book-open", color: "#F59E0B", title: "Info Program JKN", fungsi: "Berisi informasi dan panduan program JKN: hak & kewajiban peserta, alur pelayanan, dan ketentuan lainnya.", manfaat: "Peserta memahami prosedur layanan JKN dari sumber resmi.", cara: ["Pilih menu Info Program JKN.", "Pilih topik informasi yang dibutuhkan.", "Baca panduan yang tersedia."] },
+];
+const MAIN_TITLES = ["Info Peserta", "Kartu Peserta Digital", "Antrean Online", "Konsultasi Dokter", "Skrining Riwayat Kesehatan", "Lokasi Faskes"];
+const MAIN_FEATURES = MAIN_TITLES.map((t) => FEATURES.find((f) => f.title === t));
+const OTHER_FEATURES = FEATURES.filter((f) => !MAIN_TITLES.includes(f.title));
+
+const BENEFITS = [
+  { icon: "id-card", title: "Akses informasi kepesertaan", situasi: "Saat diminta data JKN untuk keperluan praktik klinik, Rina cukup membuka Info Peserta di HP-nya." },
+  { icon: "badge-check", title: "Cek status kepesertaan", situasi: "Sebelum ke puskesmas karena demam, Andi memastikan status JKN-nya aktif lewat aplikasi." },
+  { icon: "file-check", title: "Layanan administrasi lebih mudah", situasi: "Pindah kos ke dekat kampus? Ubah faskes tingkat pertama melalui aplikasi tanpa antre di kantor." },
+  { icon: "smartphone", title: "Kenal layanan kesehatan digital", situasi: "Sebagai calon tenaga kesehatan, mahasiswa bisa mengedukasi keluarga dan masyarakat cara memakai Mobile JKN." },
+  { icon: "sparkles", title: "Mandiri mengakses informasi", situasi: "Tak perlu menunggu orang tua — mahasiswa dapat mencari faskes dan informasi JKN sendiri." },
+];
+
+const TIPS = [
+  { icon: "badge-check", title: "Unduh dari sumber resmi", detail: "Gunakan Google Play Store atau App Store. Hindari file APK dari tautan pesan berantai." },
+  { icon: "lock", title: "Jaga kerahasiaan akun", detail: "Jangan bagikan kata sandi dan kode OTP kepada siapa pun, termasuk yang mengaku petugas. Gunakan kata sandi yang kuat." },
+  { icon: "user-check", title: "Pastikan data benar", detail: "Masukkan NIK, nomor HP, dan email sesuai data asli agar verifikasi lancar dan informasi akurat." },
+  { icon: "list-checks", title: "Gunakan fitur sesuai kebutuhan", detail: "Gunakan antrean online saat benar-benar akan berobat dan batalkan bila tidak jadi datang agar tidak merugikan peserta lain." },
+  { icon: "refresh-cw", title: "Perbarui aplikasi", detail: "Selalu perbarui ke versi terbaru agar fitur lengkap dan keamanan terjaga." },
+  { icon: "phone", title: "Kanal resmi bantuan", detail: "Jika ada kendala, hubungi BPJS Kesehatan Care Center 165 atau kanal resmi BPJS Kesehatan lainnya." },
+];
+
+const CONCLUSION = "Sudah saatnya mengenal layanan kesehatan digital. Mobile JKN memberikan kemudahan akses layanan JKN dalam satu genggaman. Kenali fiturnya, pahami manfaatnya, dan manfaatkan sesuai kebutuhan!";
+
+/* ===== DATA SIMULASI LAYAR ===== */
+const HOME_MENU = [["Info Peserta", "id-card"], ["Antrean", "ticket"], ["Konsultasi", "stethoscope"], ["Skrining", "clipboard-check"], ["Lokasi Faskes", "map-pin"], ["Iuran", "wallet"], ["Riwayat", "history"], ["Lainnya", "layout-grid"]];
+const login = { type: "login" };
+const home = (hl) => ({ type: "home", hl });
+const SIMS = {
+  "Info Peserta": [login, home("Info Peserta"), { type: "info", title: "Info Peserta", rows: [["Status", "AKTIF"], ["Segmen", "PBPU / Mandiri"], ["Kelas Rawat", "Kelas 3"], ["Faskes", "Puskesmas Banggae"]], foot: "Anggota keluarga: 3 orang" }],
+  "Kartu Peserta Digital": [login, home("card"), { type: "list", title: "Pilih Peserta", rows: ["Andi Saputra (Anda)", "Siti Rahma", "Muh. Fajar"], hl: 0 }, { type: "kartu" }],
+  "Antrean Online": [home("Antrean"), { type: "list", title: "Pilih Poli & Dokter", rows: ["Puskesmas Banggae", "Poli Umum", "dr. Nurul — 08.00-12.00"], hl: 2 }, { type: "form", title: "Data Kunjungan", fields: ["Tanggal: Senin, 12 Mei", "Keluhan: Demam 2 hari"], btn: "Daftar" }, { type: "result", icon: "ticket", big: "A-07", lines: ["Nomor Antrean Anda", "Estimasi dilayani 09.15"] }],
+  "Konsultasi Dokter": [home("Konsultasi"), { type: "list", title: "Dokter FKTP Anda", rows: ["dr. Nurul — Tersedia", "dr. Rizal — 13.00"], hl: 0 }, { type: "chat", msgs: [["me", "Dok, saya batuk pilek 3 hari"]] }, { type: "chat", msgs: [["me", "Dok, saya batuk pilek 3 hari"], ["dr", "Perbanyak minum air & istirahat. Bila demam tinggi, datang ke puskesmas ya."]] }],
+  "Skrining Riwayat Kesehatan": [home("Skrining"), { type: "quiz", q: "Apakah orang tua Anda memiliki riwayat diabetes?" }, { type: "result", icon: "shield-check", big: "Risiko Rendah", lines: ["Hasil skrining Anda", "Tetap jaga pola hidup sehat"] }, { type: "result", icon: "calendar-clock", big: "1x / tahun", lines: ["Pengingat skrining berkala", "Lakukan skrining ulang secara rutin"] }],
+  "Lokasi Faskes": [{ type: "permit" }, home("Lokasi Faskes"), { type: "list", title: "Jenis Faskes", rows: ["Puskesmas", "Klinik Pratama", "Rumah Sakit", "Apotek"], hl: 0 }, { type: "map" }],
+};
+
+/* ===== STATE ===== */
+const LAST = SLIDE_TITLES.length - 1;
+const state = { index: 0, dir: 1, regActive: 0, featActive: 1, simStep: 0 };
+
+/* ===== HELPER HTML ===== */
+const ic = (name, size = 18, cls = "") => `<i data-lucide="${name}" class="${cls}" style="width:${size}px;height:${size}px"></i>`;
+const delay = (i, step = 0.06) => `style="animation-delay:${(i * step).toFixed(2)}s"`;
+const embedUrl = (url) => (!url || !url.includes("docs.google.com/forms") || url.includes("embedded=true")) ? url : url + (url.includes("?") ? "&" : "?") + "embedded=true";
+
+const header = (tag, title, intro) => `
+  <div class="mb-4">
+    <span class="inline-block rounded-full bg-[#2E9D3F]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#2E9D3F]">${tag}</span>
+    <h2 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-[#0A3D78]">${title}</h2>
+    ${intro ? `<p class="mt-1.5 text-sm leading-relaxed text-slate-500">${intro}</p>` : ""}
+  </div>`;
+const image = (src, alt, h = "h-40") => `<div class="pop-in mb-4 overflow-hidden rounded-3xl bg-white ring-1 ring-slate-100 ${h}"><img src="${src}" alt="${alt}" class="h-full w-full object-contain" /></div>`;
+const tapHint = () => `<p class="mb-3 flex items-center gap-1.5 text-[11px] font-semibold text-[#00A3E0]"><span class="tap-pulse inline-block h-2 w-2 rounded-full bg-[#00A3E0]"></span> Ketuk setiap poin untuk melihat penjelasan</p>`;
+const bullets = (items, numbered) => `<ul class="m-0 list-none space-y-2.5 p-0">${items.map((t, i) => `
+  <li class="fade-up flex gap-3" ${delay(i, 0.08)}><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#12539B]/10 font-mono text-[10px] font-bold text-[#12539B]">${numbered ? i + 1 : "•"}</span><span>${t}</span></li>`).join("")}</ul>`;
+const section = (label, html) => `<div><p class="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#2E9D3F]">${label}</p>${html}</div>`;
+const cardItem = (item, i, action, badge) => `
+  <button onclick="${action}" class="press fade-up flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-sm hover:border-[#12539B]/40 hover:shadow-md" ${delay(i)}>
+    <div class="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#12539B]/10 text-[#12539B]">${ic(item.icon, 22)}
+      ${badge ? `<span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-[#F59E0B] font-mono text-[10px] font-bold text-white">${badge}</span>` : ""}</div>
+    <div class="min-w-0 flex-1"><p class="m-0 text-sm font-bold text-slate-800">${item.title}</p>${item.short ? `<p class="m-0 text-xs text-slate-400">${item.short}</p>` : ""}</div>
+    ${ic("chevron-right", 18, "text-slate-300")}
+  </button>`;
+const bigBtn = (label, action, color = "#2E9D3F", icon = "arrow-right") => `
+  <button onclick="${action}" class="press mt-4 flex w-full items-center justify-center gap-2 rounded-full py-4 text-sm font-extrabold tracking-wide text-white shadow-lg" style="background:${color};box-shadow:0 10px 20px -8px ${color}">${label} ${ic(icon, 18)}</button>`;
+
+/* ===== SHEET & MENU ===== */
+function openSheet({ icon, title, short, color }, body) {
+  document.getElementById("overlay").innerHTML = `
+    <div class="fade-in absolute inset-0 z-50 flex items-end">
+      <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeOverlay()"></div>
+      <div class="sheet-up relative max-h-[78%] w-full overflow-y-auto rounded-t-[28px] border-t border-slate-200 bg-white p-6 pb-8">
+        <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-200"></div>
+        <button onclick="closeOverlay()" class="press absolute right-4 top-4 rounded-full bg-slate-100 p-2 text-slate-600 hover:bg-slate-200">${ic("x", 18)}</button>
+        <div class="flex items-center gap-3 pr-10">
+          <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white" style="background:${color || "#12539B"}">${ic(icon, 24)}</div>
+          <div>${short ? `<p class="m-0 font-mono text-[11px] uppercase tracking-wider text-[#2E9D3F]">${short}</p>` : ""}<h3 class="m-0 text-lg font-extrabold leading-tight text-slate-900">${title}</h3></div>
+        </div>
+        <div class="mt-5 space-y-3 text-sm leading-relaxed text-slate-600">${body}</div>
+      </div>
+    </div>`;
+  refreshIcons();
+}
+function closeOverlay() { document.getElementById("overlay").innerHTML = ""; }
+
+function openToc() {
+  document.getElementById("overlay").innerHTML = `
+    <div class="fade-in absolute inset-0 z-50 flex">
+      <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeOverlay()"></div>
+      <div class="drawer-in relative h-full w-[82%] overflow-y-auto bg-white p-5">
+        <div class="mb-4 flex items-center justify-between"><p class="m-0 text-lg font-extrabold text-[#0A3D78]">Daftar Halaman</p>
+          <button onclick="closeOverlay()" class="rounded-full bg-slate-100 p-2">${ic("x", 16)}</button></div>
+        <div class="space-y-1.5">${SLIDE_TITLES.map((t, i) => `
+          <button onclick="go(${i})" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-colors ${state.index === i ? "bg-[#12539B] text-white" : "text-slate-600 hover:bg-slate-100"}">
+            <span class="font-mono text-[11px] ${state.index === i ? "text-white/70" : "text-slate-400"}">${String(i + 1).padStart(2, "0")}</span>${t}</button>`).join("")}</div>
+      </div>
+    </div>`;
+  refreshIcons();
+}
+
+const LISTS = { s1: SLIDE1, s2: SLIDE2, steps: STEPS };
+function openCard(key, i) {
+  const it = LISTS[key][i];
+  const pic = key === "steps" ? `<img src="${IMAGES.download}" alt="" class="mb-2 h-32 w-full rounded-2xl bg-slate-50 object-contain" />` : "";
+  openSheet(it, pic + bullets(it.detail, key === "steps"));
+}
+function openFeature(i) {
+  const f = MAIN_FEATURES[i];
+  openSheet(f, section("Fungsi", `<p class="m-0">${f.fungsi}</p>`) + section("Manfaat", `<p class="m-0">${f.manfaat}</p>`) + section("Cara Menggunakan", bullets(f.cara, true)));
+}
+function openOthers() {
+  const list = OTHER_FEATURES.map((f) => `
+    <details class="rounded-2xl border border-slate-200 px-3">
+      <summary class="flex items-center justify-between py-3 text-sm font-bold text-slate-800">
+        <span class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-lg text-white" style="background:${f.color}">${ic(f.icon, 16)}</span>${f.title}</span>${ic("chevron-down", 16, "chev text-slate-400")}
+      </summary>
+      <div class="space-y-2.5 pb-3">${section("Fungsi", `<p class="m-0">${f.fungsi}</p>`)}${section("Manfaat", `<p class="m-0">${f.manfaat}</p>`)}${section("Cara Menggunakan", bullets(f.cara, true))}</div>
+    </details>`).join("");
+  openSheet({ icon: "layout-grid", title: "Fitur Lainnya", short: `${OTHER_FEATURES.length} fitur tambahan`, color: "#64748B" }, `<div class="space-y-2">${list}</div>`);
+}
+function openBenefit(i) {
+  const b = BENEFITS[i];
+  openSheet(b, `<div class="rounded-2xl bg-[#12539B]/5 p-4"><p class="m-0 mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#2E9D3F]">Contoh situasi sehari-hari</p><p class="m-0 text-slate-700">${b.situasi}</p></div>`);
+}
+
+/* ===== SIMULASI LAYAR (tiruan) ===== */
+const HL = "tap-ring";
+const bar = (t) => `<div class="flex items-center gap-1.5 bg-[#12539B] px-2.5 py-2 text-[9px] font-bold text-white">${ic("chevron-left", 11)} ${t}</div>`;
+const SCREENS = {
+  login: () => `<div class="flex h-full flex-col justify-center gap-2 bg-white p-3">
+    <div class="mx-auto mb-1 grid h-9 w-9 place-items-center rounded-xl bg-[#2E9D3F] text-[8px] font-extrabold text-white">JKN</div>
+    ${["NIK / Email", "••••••••", "Captcha: 7K2P"].map((f) => `<div class="rounded-md border border-slate-200 px-2 py-1.5 text-[8px] text-slate-400">${f}</div>`).join("")}
+    <div class="rounded-md bg-[#12539B] py-1.5 text-center text-[8px] font-bold text-white ${HL}">Masuk</div></div>`,
+  home: (s) => `<div class="h-full bg-slate-50">
+    <div class="bg-[#12539B] px-2.5 pb-6 pt-2 text-[8px] text-white">Halo, Andi</div>
+    <div class="mx-2.5 -mt-4 rounded-lg bg-gradient-to-r from-[#2E9D3F] to-[#10B981] p-2 text-[7px] text-white ${s.hl === "card" ? HL : ""}"><p class="m-0 font-bold">KARTU PESERTA</p><p class="m-0 font-mono">0001 2345 6789 0</p></div>
+    <div class="mt-2.5 grid grid-cols-4 gap-1.5 px-2.5">${HOME_MENU.map(([t, i]) => `
+      <div class="flex flex-col items-center gap-0.5 rounded-md bg-white p-1 ${s.hl === t ? HL : ""}"><span class="grid h-5 w-5 place-items-center rounded bg-[#12539B]/10 text-[#12539B]">${ic(i, 10)}</span><span class="text-center text-[6px] leading-tight text-slate-600">${t}</span></div>`).join("")}</div></div>`,
+  list: (s) => `<div class="h-full bg-slate-50">${bar(s.title)}<div class="space-y-1.5 p-2.5">${s.rows.map((r, i) => `
+    <div class="flex items-center justify-between rounded-md bg-white px-2 py-2 text-[8px] text-slate-700 ${s.hl === i ? HL : ""}">${r}${ic("chevron-right", 9)}</div>`).join("")}</div></div>`,
+  info: (s) => `<div class="h-full bg-slate-50">${bar(s.title)}<div class="m-2.5 space-y-1.5 rounded-md bg-white p-2">${s.rows.map(([k, v]) => `
+    <div class="flex justify-between text-[8px]"><span class="text-slate-400">${k}</span><span class="font-bold ${v === "AKTIF" ? "text-[#2E9D3F]" : "text-slate-700"}">${v}</span></div>`).join("")}</div><p class="m-0 px-2.5 text-[7px] text-slate-400">${s.foot}</p></div>`,
+  kartu: () => `<div class="h-full bg-slate-50">${bar("Kartu Peserta Digital")}
+    <div class="m-2.5 rounded-xl bg-gradient-to-br from-[#2E9D3F] to-[#12539B] p-2.5 text-white ${HL}">
+      <p class="m-0 text-[7px] font-bold">KARTU INDONESIA SEHAT</p><p class="m-0 mt-2 font-mono text-[9px]">0001 2345 6789 0</p><p class="m-0 text-[8px] font-bold">ANDI SAPUTRA</p>
+      <div class="mt-1.5 flex items-end justify-between text-[6px]"><span>Faskes: Puskesmas Banggae</span><span class="grid h-6 w-6 place-items-center rounded bg-white text-slate-800">${ic("qr-code", 14)}</span></div>
+    </div><p class="m-0 px-2.5 text-center text-[7px] text-slate-400">Tunjukkan ke petugas faskes</p></div>`,
+  form: (s) => `<div class="h-full bg-slate-50">${bar(s.title)}<div class="space-y-1.5 p-2.5">
+    ${s.fields.map((f) => `<div class="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[8px] text-slate-600">${f}</div>`).join("")}
+    <div class="rounded-md bg-[#12539B] py-1.5 text-center text-[8px] font-bold text-white ${HL}">${s.btn}</div></div></div>`,
+  result: (s) => `<div class="flex h-full flex-col items-center justify-center gap-1 bg-white p-3 text-center">
+    <span class="grid h-10 w-10 place-items-center rounded-full bg-[#2E9D3F]/15 text-[#2E9D3F]">${ic(s.icon, 20)}</span>
+    <p class="m-0 text-[7px] text-slate-400">${s.lines[0]}</p><p class="m-0 text-base font-extrabold text-[#12539B]">${s.big}</p><p class="m-0 text-[7px] text-slate-500">${s.lines[1]}</p></div>`,
+  chat: (s) => `<div class="flex h-full flex-col bg-slate-50">${bar("Konsultasi Dokter")}<div class="flex-1 space-y-1.5 p-2.5">${s.msgs.map(([w, t]) => `
+    <p class="m-0 max-w-[85%] rounded-lg px-2 py-1.5 text-[8px] ${w === "me" ? "ml-auto bg-[#12539B] text-white" : "bg-white text-slate-700"}">${t}</p>`).join("")}</div>
+    <div class="m-2 rounded-full border border-slate-200 bg-white px-2 py-1 text-[7px] text-slate-400">Tulis keluhan...</div></div>`,
+  quiz: (s) => `<div class="h-full bg-slate-50">${bar("Skrining Kesehatan")}<div class="p-2.5"><p class="m-0 mb-2 text-[8px] font-bold text-slate-700">${s.q}</p>
+    ${["Ya", "Tidak"].map((o, i) => `<div class="mb-1.5 rounded-md bg-white px-2 py-1.5 text-[8px] ${i ? HL : ""}">${o}</div>`).join("")}
+    <div class="h-1 rounded bg-slate-200"><div class="h-1 w-2/5 rounded bg-[#2E9D3F]"></div></div></div></div>`,
+  permit: () => `<div class="flex h-full items-center bg-slate-800/70 p-3"><div class="w-full rounded-lg bg-white p-2.5 text-center">
+    <span class="text-[#12539B]">${ic("map-pin", 16)}</span><p class="my-1.5 text-[8px] text-slate-700">Izinkan Mobile JKN mengakses lokasi perangkat?</p>
+    <div class="rounded-md bg-[#12539B] py-1 text-[8px] font-bold text-white ${HL}">Izinkan</div></div></div>`,
+  map: () => `<div class="flex h-full flex-col bg-slate-50">${bar("Lokasi Faskes")}<div class="relative h-28 bg-[#DBEAFE]">
+    ${[["20%", "30%"], ["60%", "55%"], ["40%", "70%"]].map(([l, t]) => `<span class="absolute text-[#2E9D3F]" style="left:${l};top:${t}">${ic("map-pin", 14)}</span>`).join("")}
+    <span class="absolute left-[45%] top-[40%] h-2.5 w-2.5 rounded-full border-2 border-white bg-[#12539B]"></span></div>
+    <div class="m-2 rounded-md bg-white p-1.5 text-[8px] ${HL}"><b>Puskesmas Banggae</b><br /><span class="text-slate-400">0,8 km · Rute</span></div></div>`,
+};
+
+function simHtml(f) {
+  const screens = SIMS[f.title], step = state.simStep, last = screens.length - 1;
+  return `<div class="rounded-3xl bg-gradient-to-b from-[#12539B]/10 to-transparent p-3">
+    <p class="m-0 mb-2 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#12539B]">${ic("monitor-smartphone", 13)} Simulasi Layar</p>
+    <div class="flex items-center gap-3">
+      <div class="relative h-[250px] w-[140px] shrink-0 overflow-hidden rounded-[22px] border-[5px] border-slate-900 bg-white shadow-lg">
+        <span class="absolute left-1/2 top-1 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-slate-900"></span>
+        <div class="anim-right h-full pt-2.5">${SCREENS[screens[step].type](screens[step])}</div>
+      </div>
+      <div class="min-w-0 flex-1">
+        <span class="rounded-full bg-[#F59E0B] px-2 py-0.5 font-mono text-[10px] font-bold text-white">Langkah ${step + 1}/${last + 1}</span>
+        <p class="m-0 mt-2 text-[13px] font-semibold leading-snug text-slate-700">${f.cara[step]}</p>
+        <div class="mt-3 flex gap-1">${screens.map((_, i) => `<button onclick="setSim(${i})" aria-label="Langkah ${i + 1}" class="h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-[#12539B]" : "w-1.5 bg-slate-300"}"></button>`).join("")}</div>
+        <div class="mt-3 flex gap-2">
+          <button onclick="setSim(${step - 1})" ${step === 0 ? "disabled" : ""} class="press grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 disabled:opacity-40">${ic("chevron-left", 16)}</button>
+          <button onclick="setSim(${step === last ? 0 : step + 1})" class="press flex h-9 flex-1 items-center justify-center gap-1 rounded-full bg-[#12539B] text-[11px] font-bold text-white">${step === last ? "Ulangi" : "Lanjut"} ${ic("chevron-right", 14)}</button>
+        </div>
+      </div>
+    </div>
+    <p class="m-0 mt-2 text-[9px] text-slate-400">*Ilustrasi tiruan untuk edukasi, tampilan asli aplikasi dapat berbeda.</p>
+  </div>`;
+}
+
+/* ===== SLIDE ===== */
+const SLIDES = [
+  () => `
+    <div class="flex min-h-full flex-col">
+      <div class="relative -mx-5 -mt-4 mb-4 overflow-hidden rounded-b-[36px] bg-gradient-to-b from-[#12539B] to-[#0A3D78] px-5 pb-6 pt-5 text-white">
+        <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#00A3E0]/30 blur-2xl"></div>
+        <p class="relative m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A7F3D0]">Media Edukasi Digital · FIKES Unsulbar</p>
+        <h1 class="fade-up relative m-0 mt-2 text-[22px] font-extrabold leading-tight">KENALI MOBILE JKN, MUDAH MENGAKSES LAYANAN KESEHATAN <span class="text-[#FCD34D]">DALAM GENGGAMAN</span></h1>
+      </div>
+      <div class="relative mx-auto mb-3 flex h-56 w-full items-end justify-center">
+        <img src="${IMAGES.hero}" alt="Mahasiswa menggunakan smartphone" class="float-slow h-full w-auto rounded-3xl object-contain" />
+        <img src="${IMAGES.phone}" alt="Aplikasi Mobile JKN" class="float-fast absolute bottom-0 right-0 h-28 w-28 rounded-2xl border-4 border-white object-cover shadow-xl" />
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-600">
+        <p class="m-0 mb-1 flex items-center gap-1.5 font-bold text-[#12539B]">${ic("sparkles", 16)} Tujuan Edukasi</p>
+        Meningkatkan pengetahuan dan minat mahasiswa dalam menggunakan aplikasi Mobile JKN untuk mengakses layanan JKN secara digital.
+      </div>
+      <p class="m-0 mt-3 text-center text-[11px] text-slate-400">Alur: Pretest → Materi (9 slide) → Posttest</p>
+      ${bigBtn("MULAI EDUKASI", "go(1)")}
+    </div>`,
+  () => formSlide("pretest"),
+  () => cardSlide("s1", "Slide 1", "Mengenal Aplikasi Mobile JKN", "", IMAGES.phone),
+  () => cardSlide("s2", "Slide 2", "Mengapa Mobile JKN Penting?", "", IMAGES.service),
+  () => cardSlide("steps", "Slide 3", "Cara Mengunduh Aplikasi Mobile JKN", "5 langkah mudah memasang aplikasi.", IMAGES.download, true),
+  () => {
+    const cur = REG[state.regActive];
+    return `${header("Slide 4", "Cara Registrasi dan Login", "Pilih setiap tahapan di bawah ini.")}${image(IMAGES.register, "Registrasi Mobile JKN", "h-36")}
+      <div class="mb-3 grid grid-cols-5 gap-1.5">${REG.map((r, i) => `
+        <button onclick="setReg(${i})" class="press flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[9px] font-bold leading-tight ${state.regActive === i ? "bg-[#12539B] text-white shadow-md" : "border border-slate-200 bg-white text-slate-500"}">${ic(r.icon, 18)}<span class="text-center">${r.title}</span></button>`).join("")}</div>
+      <div class="fade-up rounded-2xl border border-[#12539B]/15 bg-white p-4 text-sm leading-relaxed text-slate-600">
+        <p class="m-0 mb-3 flex items-center gap-2 font-extrabold text-[#0A3D78]"><span class="grid h-6 w-6 place-items-center rounded-full bg-[#F59E0B] font-mono text-[11px] text-white">${state.regActive + 1}</span>${cur.title}</p>
+        ${bullets(cur.detail)}
+      </div>
+      <p class="m-0 mt-3 text-[10px] text-slate-400">*Tampilan dan urutan langkah dapat sedikit berbeda sesuai versi aplikasi.</p>`;
+  },
+  () => `${header("Slide 5", "Mengenal Fitur-Fitur Mobile JKN", "6 fitur paling penting untuk mahasiswa, dan fitur lainnya.")}${tapHint()}
+    <div class="grid grid-cols-3 gap-2.5">${MAIN_FEATURES.map((f, i) => `
+      <button onclick="openFeature(${i})" class="press pop-in flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white px-1.5 py-3 shadow-sm hover:-translate-y-0.5 hover:shadow-md" ${delay(i, 0.04)}>
+        <span class="grid h-11 w-11 place-items-center rounded-2xl text-white shadow" style="background:${f.color}">${ic(f.icon, 22)}</span>
+        <span class="text-center text-[10px] font-bold leading-tight text-slate-700">${f.title}</span></button>`).join("")}</div>
+    <button onclick="openOthers()" class="press mt-2.5 flex w-full items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white p-3 text-left hover:border-[#12539B]/40">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-500">${ic("layout-grid", 20)}</span>
+      <span class="flex-1"><span class="block text-sm font-bold text-slate-700">Fitur Lainnya</span><span class="block text-[11px] text-slate-400">${OTHER_FEATURES.map((f) => f.title).join(" · ")}</span></span>
+    </button>
+    <p class="m-0 mt-3 text-[10px] leading-relaxed text-slate-400">*Nama menu dapat sedikit berbeda antar versi aplikasi. Selalu perbarui Mobile JKN ke versi terbaru.</p>`,
+  () => {
+    const f = MAIN_FEATURES[state.featActive];
+    return `${header("Slide 6", "Penjelasan Detail Fitur", "Pilih fitur, lalu ikuti simulasi layarnya langkah demi langkah.")}
+      <div class="no-scrollbar -mx-5 mb-3 flex gap-2 overflow-x-auto px-5 pb-2">${MAIN_FEATURES.map((x, i) => `
+        <button onclick="setFeat(${i})" class="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${state.featActive === i ? "bg-[#12539B] text-white" : "border border-slate-200 bg-white text-slate-600"}">${ic(x.icon, 14)} ${x.title}</button>`).join("")}</div>
+      <div class="space-y-3 rounded-3xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-600">
+        <div class="flex items-center gap-3"><span class="grid h-12 w-12 place-items-center rounded-2xl text-white" style="background:${f.color}">${ic(f.icon, 24)}</span><h3 class="m-0 text-base font-extrabold text-[#0A3D78]">${f.title}</h3></div>
+        ${section("Fungsi", `<p class="m-0">${f.fungsi}</p>`)}
+        ${simHtml(f)}
+      </div>`;
+  },
+  () => `${header("Slide 7", "Manfaat Mobile JKN bagi Mahasiswa")}${image(IMAGES.daily, "Mahasiswa menggunakan Mobile JKN")}${tapHint()}
+    <div class="space-y-2.5">${BENEFITS.map((b, i) => cardItem({ ...b, short: "Lihat contoh situasi" }, i, `openBenefit(${i})`)).join("")}</div>`,
+  () => `${header("Slide 8", "Tips Menggunakan Mobile JKN", "Gunakan aplikasi dengan bijak dan aman.")}${image(IMAGES.security, "Keamanan akun", "h-36")}${tapHint()}
+    <div class="space-y-2">${TIPS.map((t, i) => `
+      <details class="fade-up rounded-2xl border border-slate-200 bg-white px-3.5" ${delay(i)}>
+        <summary class="flex items-center justify-between py-3 text-sm font-bold text-slate-800">
+          <span class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-xl bg-[#2E9D3F]/10 text-[#2E9D3F]">${ic(t.icon, 18)}</span>${t.title}</span>${ic("chevron-down", 16, "chev text-slate-400")}
+        </summary>
+        <p class="m-0 pb-3 pl-12 text-sm leading-relaxed text-slate-600">${t.detail}</p>
+      </details>`).join("")}</div>`,
+  () => `
+    <div class="flex min-h-full flex-col">${header("Slide 9", "Kesimpulan dan Ajakan")}${image(IMAGES.hero, "Mahasiswa dan Mobile JKN", "h-52")}
+      <div class="fade-up relative rounded-3xl bg-[#12539B] p-5 text-white shadow-xl shadow-[#12539B]/30">
+        <span class="absolute right-4 top-4 text-white/20">${ic("quote", 40)}</span>
+        <p class="m-0 text-[15px] font-semibold leading-relaxed">${CONCLUSION}</p>
+      </div>
+      ${bigBtn("LANJUT KE POSTTEST", "go(11)")}
+    </div>`,
+  () => formSlide("posttest"),
+  () => `
+    <div class="flex min-h-full flex-col items-center justify-center text-center">
+      <div class="pop-in grid h-24 w-24 place-items-center rounded-full bg-[#2E9D3F] text-white shadow-xl shadow-[#2E9D3F]/40">${ic("party-popper", 44)}</div>
+      <h2 class="m-0 mt-5 text-2xl font-extrabold text-[#0A3D78]">Pengisian Berhasil!</h2>
+      <p class="m-0 mt-2 text-sm leading-relaxed text-slate-500">Terima kasih telah mengikuti edukasi Mobile JKN dan mengisi pretest serta posttest. Pastikan Anda telah menekan tombol <b>Kirim</b> pada Google Form.</p>
+      <img src="${IMAGES.phone}" alt="Mobile JKN" class="my-5 h-40 w-40 rounded-3xl object-cover shadow-lg" />
+      <a href="https://play.google.com/store/apps/details?id=app.bpjs.mobile" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-bold text-[#12539B] hover:underline">${ic("message-circle", 14)} Unduh Mobile JKN di Play Store</a>
+      <button onclick="go(2)" class="press mt-5 flex items-center gap-2 rounded-full border border-[#12539B] px-5 py-2.5 text-sm font-bold text-[#12539B] hover:bg-[#12539B] hover:text-white">${ic("rotate-ccw", 16)} Ulangi Materi</button>
+    </div>`,
+];
+
+function cardSlide(key, tag, title, intro, img, numbered) {
+  return `${header(tag, title, intro)}${image(img, title)}${tapHint()}
+    <div class="space-y-2.5">${LISTS[key].map((it, i) => cardItem(it, i, `openCard('${key}', ${i})`, numbered ? i + 1 : null)).join("")}</div>`;
+}
+
+function formSlide(type) {
+  const isPre = type === "pretest";
+  const url = isPre ? CONFIG.PRETEST_URL : CONFIG.POSTTEST_URL;
+  const body = url ? `
+    <div class="relative min-h-[360px] flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div class="absolute inset-0 grid place-items-center text-xs text-slate-400">Memuat formulir...</div>
+      <iframe title="Google Form ${type}" src="${embedUrl(url)}" class="relative h-full min-h-[360px] w-full bg-white"></iframe>
+    </div>
+    <a href="${url}" target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center justify-center gap-1.5 text-xs font-semibold text-[#12539B] hover:underline">${ic("external-link", 14)} Formulir tidak tampil? Buka di tab baru</a>` : `
+    <div class="flex flex-1 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white p-6 text-center">
+      <span class="text-slate-300">${ic("file-x", 40)}</span>
+      <p class="m-0 mt-3 text-sm font-bold text-slate-600">Link Google Form belum diatur</p>
+      <p class="m-0 mt-1 text-xs text-slate-400">Isi CONFIG.${isPre ? "PRETEST_URL" : "POSTTEST_URL"} di bagian atas file index.html.</p>
+    </div>`;
+  return `
+    <div class="flex h-full min-h-[520px] flex-col">
+      <span class="self-start rounded-full bg-[#F59E0B]/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#B45309]">${isPre ? "Sebelum materi" : "Setelah materi"}</span>
+      <h2 class="m-0 mt-2 text-2xl font-extrabold text-[#0A3D78]">${isPre ? "Pretest" : "Posttest"}</h2>
+      <p class="m-0 mb-3 text-xs leading-relaxed text-slate-500">Isi identitas dan kuesioner pada formulir di bawah hingga muncul tanda terkirim. Gunakan kode responden yang sama pada pretest dan posttest.</p>
+      ${body}
+      ${bigBtn(isPre ? "SUDAH DIISI, LANJUT KE MATERI" : "SUDAH DIISI, SELESAI", `go(${isPre ? 2 : 12})`, "#12539B", "circle-check")}
+    </div>`;
+}
+
+/* ===== RENDER & NAVIGASI ===== */
+function refreshIcons() { if (window.lucide) lucide.createIcons(); }
+
+function render(animate = true) {
+  const c = document.getElementById("content");
+  c.innerHTML = SLIDES[state.index]();
+  c.className = "min-h-full px-5 pb-6 pt-4 " + (animate ? (state.dir > 0 ? "anim-right" : "anim-left") : "");
+  document.getElementById("page-indicator").textContent = `${state.index + 1} / ${LAST + 1}`;
+  document.getElementById("page-title").textContent = SLIDE_TITLES[state.index];
+  document.getElementById("progress-bar").style.width = `${(state.index / LAST) * 100}%`;
+  document.getElementById("btn-back").disabled = state.index === 0;
+  document.getElementById("btn-next").disabled = state.index === LAST;
+  refreshIcons();
+}
+
+function go(n) {
+  const target = Math.max(0, Math.min(LAST, n));
+  state.dir = target >= state.index ? 1 : -1;
+  state.index = target;
+  closeOverlay();
+  document.getElementById("scroll").scrollTo({ top: 0 });
+  render(true);
+}
+function setReg(i) { state.regActive = i; render(false); }
+function setFeat(i) { state.featActive = i; state.simStep = 0; render(false); }
+function setSim(i) { state.simStep = i; render(false); }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") go(state.index + 1);
+  if (e.key === "ArrowLeft") go(state.index - 1);
+  if (e.key === "Escape") closeOverlay();
+});
+
+let touch = null;
+const scrollEl = document.getElementById("scroll");
+scrollEl.addEventListener("touchstart", (e) => { touch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+scrollEl.addEventListener("touchend", (e) => {
+  if (!touch) return;
+  const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+  if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && !e.target.closest(".no-scrollbar")) go(state.index + (dx < 0 ? 1 : -1));
+  touch = null;
+});
+
+render(false);
+</script>
+</body>
+</html>
